@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Peter Álvarez (@peteralvarezrd) · Instagram</title>
+  <style>
+    :root {
+      --ig-bg: #fafafa;
+      --ig-card: #ffffff;
+      --ig-text: #262626;
+      --ig-muted: #8e8e8e;
+      --ig-border: #dbdbdb;
+      --ig-blue: #0095f6;
+      --ig-button: #efefef;
+      --ig-max: 975px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ig-text);
+      background: var(--ig-bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--ig-bg); }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--ig-blue);
+      outline-offset: 3px;
+    }
+    .topbar {
+      height: 61px;
+      background: var(--ig-card);
+      border-bottom: 1px solid var(--ig-border);
+    }
+    .topbar-inner {
+      width: min(var(--ig-max), calc(100% - 40px));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ig-text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+    .brand-divider {
+      height: 27px;
+      margin: 0 15px;
+      border-left: 1px solid #262626;
+    }
+    .brand-word {
+      width: 104px;
+      height: 32px;
+      display: block;
+    }
+    .top-actions { display: flex; align-items: center; gap: 20px; }
+    .icon-button {
+      width: 27px;
+      height: 27px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      color: var(--ig-text);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .icon-button svg { width: 25px; height: 25px; }
+    .nav-avatar {
+      width: 25px;
+      height: 25px;
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--ig-border);
+      border-radius: 50%;
+      background: #e7e0d8;
+    }
+    .nav-avatar svg { display: block; width: 100%; height: 100%; }
+    .page { width: min(var(--ig-max), 100%); margin: 0 auto; }
+    .profile {
+      padding: 30px 20px 0;
+      border-bottom: 1px solid var(--ig-border);
+    }
+    .mobile-profile-heading { display: none; }
+    .profile-main {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      column-gap: 30px;
+      min-height: 180px;
+      margin-bottom: 35px;
+    }
+    .portrait-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 6px;
+    }
+    .portrait {
+      width: 150px;
+      height: 150px;
+      overflow: hidden;
+      border: 1px solid #dedbd6;
+      border-radius: 50%;
+      background: #e9e1d7;
+    }
+    .portrait svg { display: block; width: 100%; height: 100%; }
+    .profile-details { min-width: 0; padding-top: 0; }
+    .username-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .username {
+      margin: 0 1px 0 0;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+    .verified {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+    .profile-button {
+      min-height: 32px;
+      padding: 0 16px;
+      color: var(--ig-text);
+      background: var(--ig-button);
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .profile-button:hover { background: #e4e4e4; }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin: 0 0 19px;
+      padding: 0;
+      list-style: none;
+      font-size: 16px;
+    }
+    .stats strong { font-weight: 600; }
+    .bio { font-size: 14px; line-height: 1.45; }
+    .display-name { margin-bottom: 2px; font-weight: 600; }
+    .bio-type { margin-bottom: 3px; color: var(--ig-muted); }
+    .bio-copy { max-width: 520px; white-space: pre-line; }
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      color: #00376b;
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .external-link:hover { text-decoration: underline; }
+    .external-link svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .mobile-actions { display: none; }
+    .profile-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 62px;
+      height: 53px;
+      margin: 0;
+    }
+    .tab {
+      position: relative;
+      width: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--ig-muted);
+      text-decoration: none;
+    }
+    .tab svg { width: 22px; height: 22px; }
+    .tab.active { color: var(--ig-text); }
+    .tab.active::before {
+      position: absolute;
+      top: -1px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: var(--ig-text);
+      content: "";
+    }
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px 0 40px;
+    }
+    .post {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: linear-gradient(140deg, #d6c6b3, #72807d);
+    }
+    .post:nth-child(3n + 2) { background: linear-gradient(145deg, #c0d0ca, #676e6a); }
+    .post:nth-child(3n) { background: linear-gradient(145deg, #d5b9a2, #6f5f58); }
+    .post:nth-child(4n) { background: linear-gradient(145deg, #8b9b9b, #d9c6a9); }
+    .post-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .post-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 7px;
+      color: rgb(255 255 255 / 90%);
+      text-align: center;
+      text-shadow: 0 1px 5px rgb(0 0 0 / 35%);
+    }
+    .post-placeholder svg { width: 28px; height: 28px; margin: auto; }
+    .post-placeholder span { font-size: 12px; font-weight: 600; }
+    .post-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2.5vw, 34px);
+      color: white;
+      background: rgb(0 0 0 / 35%);
+      opacity: 0;
+      transition: opacity .16s ease;
+    }
+    .post:hover .post-overlay, .post:focus-within .post-overlay { opacity: 1; }
+    .engagement {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: clamp(13px, 1.6vw, 16px);
+      font-weight: 700;
+    }
+    .engagement svg { width: 22px; height: 22px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 735px) {
+      .topbar { height: 54px; }
+      .topbar-inner { width: 100%; padding: 0 16px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .brand-divider, .brand-word { display: none; }
+      .top-actions { gap: 17px; }
+      .profile { padding: 17px 0 0; }
+      .mobile-profile-heading {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 16px 15px;
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .mobile-profile-heading .verified { width: 16px; height: 16px; }
+      .profile-main {
+        grid-template-columns: 100px minmax(0, 1fr);
+        column-gap: 8px;
+        min-height: 0;
+        margin: 0 16px 14px;
+      }
+      .portrait-wrap { justify-content: flex-start; padding-top: 0; }
+      .portrait { width: 77px; height: 77px; }
+      .profile-details { display: contents; }
+      .username-line { display: none; }
+      .stats {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: space-between;
+        gap: 4px;
+        align-self: center;
+        margin: 0;
+        font-size: 14px;
+        text-align: center;
+      }
+      .stats li { display: flex; flex-direction: column; gap: 2px; }
+      .stats strong { font-size: 14px; }
+      .bio {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      .mobile-actions {
+        display: flex;
+        gap: 7px;
+        margin: 0 16px 14px;
+      }
+      .mobile-actions .profile-button { flex: 1; min-height: 32px; }
+      .profile-tabs {
+        justify-content: space-around;
+        height: 45px;
+      }
+      .tab { width: 33.333%; }
+      .tab svg { width: 23px; height: 23px; }
+      .tab.active::before { top: auto; bottom: 0; }
+      .post-grid { gap: 2px; padding-top: 2px; }
+      .post-placeholder span { font-size: 10px; }
+      .post-overlay { display: none; }
+    }
+    @media (max-width: 360px) {
+      .profile-main { grid-template-columns: 83px minmax(0, 1fr); margin-inline: 12px; }
+      .portrait { width: 68px; height: 68px; }
+      .stats { font-size: 12px; }
+      .stats strong { font-size: 13px; }
+      .bio, .mobile-actions { margin-inline: 12px; }
+      .topbar-inner { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="topbar-inner" aria-label="Instagram navigation">
+      <a class="brand" href="#" aria-label="Instagram home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/>
+        </svg>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <svg class="brand-word" viewBox="0 0 120 38" aria-label="Instagram" role="img">
+          <text x="1" y="28" fill="currentColor" font-family="cursive" font-size="25" font-weight="600" letter-spacing="-1.5">Instagram</text>
+        </svg>
+      </a>
+      <div class="top-actions" aria-label="Profile controls">
+        <button class="icon-button" type="button" aria-label="Create post">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <span class="nav-avatar" role="img" aria-label="Generic profile avatar">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#e9e1d7"/><path d="M15 80c2-17 11-27 25-27s23 10 25 27" fill="#7c8b87"/><ellipse cx="40" cy="32" rx="16" ry="19" fill="#c99573"/><path d="M24 33c-2-15 6-24 18-24 13 0 19 10 15 25-2-8-7-13-17-14-4 6-10 10-16 13Z" fill="#393432"/></svg>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="profile" aria-label="Peter Álvarez profile">
+      <div class="mobile-profile-heading" aria-label="peteralvarezrd, verified">
+        <span>peteralvarezrd</span>
+        <svg class="verified" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#0095f6" d="M12 1.7 14.7 3l3-.2 1.2 2.8 2.6 1.5-.6 3 1.1 2.8-2.1 2.1-.6 3-3 .5-2.2 2.1-2.8-1.2-2.8.6-1.5-2.6-2.8-1.2.2-3L2 12l1.3-2.7-.2-3 2.8-1.2L7.4 2.5l3 .6Z"/>
+          <path d="m7.7 12.2 2.8 2.7 5.8-6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="profile-main">
+        <div class="portrait-wrap">
+          <div class="portrait" role="img" aria-label="Generic profile picture placeholder">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <defs><linearGradient id="avatar-bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0e5d7"/><stop offset="1" stop-color="#d1d8d1"/></linearGradient></defs>
+              <rect width="160" height="160" fill="url(#avatar-bg)"/>
+              <path d="M23 160c4-34 25-52 57-52s53 18 57 52" fill="#596c69"/>
+              <path d="M58 104 80 130l22-26-8-13H66z" fill="#f3eee7"/>
+              <ellipse cx="80" cy="66" rx="30" ry="37" fill="#c99573"/>
+              <path d="M50 68c-4-31 10-49 32-49 24 0 34 19 27 48-5-14-14-23-32-24-8 12-17 20-27 25Z" fill="#302b29"/>
+              <path d="M68 72c3 2 6 2 9 0M87 72c3 2 6 2 9 0" fill="none" stroke="#48362f" stroke-width="2" stroke-linecap="round"/>
+              <path d="M73 87c5 4 10 4 15 0" fill="none" stroke="#89584b" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="username-line">
+            <h1 class="username">peteralvarezrd</h1>
+            <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
+              <path fill="#0095f6" d="M12 1.7 14.7 3l3-.2 1.2 2.8 2.6 1.5-.6 3 1.1 2.8-2.1 2.1-.6 3-3 .5-2.2 2.1-2.8-1.2-2.8.6-1.5-2.6-2.8-1.2.2-3L2 12l1.3-2.7-.2-3 2.8-1.2L7.4 2.5l3 .6Z"/>
+              <path d="m7.7 12.2 2.8 2.7 5.8-6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            </svg>
+            <button class="profile-button" type="button">Edit Profile</button>
+          </div>
+          <ul class="stats" aria-label="Profile statistics">
+            <li><strong>572</strong> Posts</li>
+            <li><strong>33.9K</strong> Followers</li>
+            <li><strong>2,167</strong> Following</li>
+          </ul>
+          <div class="bio">
+            <div class="display-name">Peter Álvarez</div>
+            <div class="bio-type">Digital creator</div>
+            <div class="bio-copy">El dolor de cabeza de la casta política corrupta. Tema: Dominicano Traidor/ link ⬇️</div>
+            <a class="external-link" href="https://youtu.be/3OWz4GP-RCM?si=HKbOUWehi4mH1mdp" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M13 4h7v7M20 4l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              youtu.be/3OWz4GP-RCM?si=HKbOUWehi4mH1mdp
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-actions">
+        <button class="profile-button" type="button">Edit Profile</button>
+      </div>
+      <nav class="profile-tabs" aria-label="Profile content">
+        <a class="tab active" href="#posts" aria-label="Posts grid" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+        <a class="tab" href="#posts" aria-label="Reels">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10 8 6 4-6 4V8Z" fill="currentColor"/></svg>
+        </a>
+        <a class="tab" href="#posts" aria-label="Tagged posts">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+    </section>
+
+    <section class="post-grid" id="posts" aria-label="Posts">
+      <!-- REPLACE src WITH FILES FROM /posts FOLDER -->
+      <article class="post" aria-label="Post 1">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post1.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post1.jpg" alt="Profile post 1" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>1,204</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>86</span></div>
+      </article>
+      <article class="post" aria-label="Post 2">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post2.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post2.jpg" alt="Profile post 2" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>2,816</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>143</span></div>
+      </article>
+      <article class="post" aria-label="Post 3">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post3.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post3.jpg" alt="Profile post 3" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>987</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>61</span></div>
+      </article>
+      <article class="post" aria-label="Post 4">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post4.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post4.jpg" alt="Profile post 4" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>1,553</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>102</span></div>
+      </article>
+      <article class="post" aria-label="Post 5">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post5.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post5.jpg" alt="Profile post 5" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>3,092</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>218</span></div>
+      </article>
+      <article class="post" aria-label="Post 6">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post6.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post6.jpg" alt="Profile post 6" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>764</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>49</span></div>
+      </article>
+      <article class="post" aria-label="Post 7">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post7.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post7.jpg" alt="Profile post 7" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>2,104</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>137</span></div>
+      </article>
+      <article class="post" aria-label="Post 8">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post8.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post8.jpg" alt="Profile post 8" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>1,846</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>93</span></div>
+      </article>
+      <article class="post" aria-label="Post 9">
+        <div class="post-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="white"/><path d="m4 18 5-5 3 3 3-4 5 6" stroke="white" stroke-width="1.5"/></svg><span>Add post9.jpg in /posts</span></div>
+        <img class="post-image" src="posts/post9.jpg" alt="Profile post 9" onerror="this.hidden=true">
+        <div class="post-overlay" aria-hidden="true"><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>1,019</span><span class="engagement"><svg viewBox="0 0 24 24" fill="white"><path d="M4 4h16v13h-9l-5 4v-4H4z"/></svg>72</span></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
